@@ -1,0 +1,23 @@
+name: Kontroll
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  kontroll:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typkontroll
+        run: npm run lint
+      - name: Tester (inklusive kontroll av publicerad data)
+        run: npm test
+      - name: Bygg sajten
+        run: npm run build

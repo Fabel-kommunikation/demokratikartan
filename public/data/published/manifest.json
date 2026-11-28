@@ -1,0 +1,350 @@
+{
+  "generatedAt": "2026-11-28T23:40:06.667Z",
+  "containsTestData": true,
+  "datasets": [
+    {
+      "id": "arbetsloshet_andel_regso",
+      "title": "Arbetslösa (andel)",
+      "definition": "Andel arbetslösa av befolkningen. Exakt SCB-tabell och åldersgrupp bekräftas i fas 0.",
+      "unit": "procent",
+      "geoLevel": "RegSO",
+      "cadence": "kvartal",
+      "group": "Socioekonomi",
+      "source": {
+        "type": "legacy-export",
+        "label": "SCB (värden från den gamla appen, ej verifierade)"
+      },
+      "periods": [
+        {
+          "period": "2024",
+          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "geoVersion": "2020_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "testdata",
+            "warnings": [],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2024"
+    },
+    {
+      "id": "utbildning_regso",
+      "title": "Utbildningsnivå",
+      "definition": "Värdet i den gamla appen kallades \"andel med gymnasiekompetens\". Vilket mått det är bekräftas i fas 0.",
+      "unit": "procent",
+      "geoLevel": "RegSO",
+      "cadence": "ar",
+      "group": "Socioekonomi",
+      "source": {
+        "type": "legacy-export",
+        "label": "SCB (värden från den gamla appen, ej verifierade)"
+      },
+      "periods": [
+        {
+          "period": "2024",
+          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "geoVersion": "2020_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3362
+          },
+          "validation": {
+            "status": "testdata",
+            "warnings": [
+              "Okänd kod 2523R011 borttagen"
+            ],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2024"
+    },
+    {
+      "id": "sei_regso",
+      "title": "Socioekonomiskt index",
+      "definition": "Måttets definition är oklar i den gamla appen och bekräftas i fas 0. Filerna för 2022 och 2023 var identiska, därför visas bara 2023.",
+      "unit": "index",
+      "geoLevel": "RegSO",
+      "cadence": "ar",
+      "group": "Socioekonomi",
+      "source": {
+        "type": "legacy-export",
+        "label": "SCB (värden från den gamla appen, ej verifierade)"
+      },
+      "periods": [
+        {
+          "period": "2023",
+          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "geoVersion": "2020_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "testdata",
+            "warnings": [],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2023"
+    },
+    {
+      "id": "valdeltagande_riksdag_regso",
+      "title": "Valdeltagande i riksdagsvalet",
+      "definition": "Andel röstberättigade som röstade i riksdagsvalet. 2026 års siffror per RegSO är ännu inte publicerade av SCB.",
+      "unit": "procent",
+      "geoLevel": "RegSO",
+      "cadence": "val",
+      "group": "Demokrati",
+      "source": {
+        "type": "legacy-export",
+        "label": "SCB (värden från den gamla appen, ej verifierade)"
+      },
+      "periods": [
+        {
+          "period": "2022",
+          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "geoVersion": "2020_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3359
+          },
+          "validation": {
+            "status": "testdata",
+            "warnings": [],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2022"
+    },
+    {
+      "id": "valdeltagande_region_regso",
+      "title": "Valdeltagande i regionvalet",
+      "definition": "Andel röstberättigade som röstade i regionvalet. 2026 års siffror per RegSO är ännu inte publicerade av SCB.",
+      "unit": "procent",
+      "geoLevel": "RegSO",
+      "cadence": "val",
+      "group": "Demokrati",
+      "source": {
+        "type": "legacy-export",
+        "label": "SCB (värden från den gamla appen, ej verifierade)"
+      },
+      "periods": [
+        {
+          "period": "2022",
+          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "geoVersion": "2020_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3347
+          },
+          "validation": {
+            "status": "testdata",
+            "warnings": [],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2022"
+    },
+    {
+      "id": "valdeltagande_kommun_regso",
+      "title": "Valdeltagande i kommunvalet",
+      "definition": "Andel röstberättigade som röstade i kommunvalet. 2026 års siffror per RegSO är ännu inte publicerade av SCB.",
+      "unit": "procent",
+      "geoLevel": "RegSO",
+      "cadence": "val",
+      "group": "Demokrati",
+      "source": {
+        "type": "legacy-export",
+        "label": "SCB (värden från den gamla appen, ej verifierade)"
+      },
+      "periods": [
+        {
+          "period": "2022",
+          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "geoVersion": "2020_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3359
+          },
+          "validation": {
+            "status": "testdata",
+            "warnings": [],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2022"
+    },
+    {
+      "id": "studieforbund_deltagare_regso",
+      "title": "Deltagare i folkbildning",
+      "definition": "Antal deltagare i studieförbundens verksamhet bland folkbokförda i området. Samma person kan räknas flera gånger. SCB tillför slumpmässig osäkerhet, så låga tal ska tolkas med försiktighet.",
+      "unit": "antal",
+      "geoLevel": "RegSO",
+      "cadence": "ar",
+      "group": "Folkbildning",
+      "source": {
+        "type": "legacy-export",
+        "label": "Studieförbundsstatistik, SCB uppdrag (värden från den gamla appen, ej verifierade)"
+      },
+      "periods": [
+        {
+          "period": "2023",
+          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "geoVersion": "2020_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3362
+          },
+          "validation": {
+            "status": "testdata",
+            "warnings": [
+              "Okänd kod 2523R011 borttagen",
+              "Okänd kod 9999R999 borttagen"
+            ],
+            "errors": []
+          }
+        },
+        {
+          "period": "2024",
+          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "geoVersion": "2020_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3362
+          },
+          "validation": {
+            "status": "testdata",
+            "warnings": [
+              "Okänd kod 2523R011 borttagen",
+              "Okänd kod 9999R999 borttagen"
+            ],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2024"
+    },
+    {
+      "id": "bibliotek_besok_kommun",
+      "title": "Fysiska biblioteksbesök",
+      "definition": "Fysiska besök på kommunens folkbibliotek per 100 invånare.",
+      "unit": "per100inv",
+      "geoLevel": "kommun",
+      "cadence": "ar",
+      "group": "Folkbildning",
+      "source": {
+        "type": "legacy-export",
+        "label": "Biblioteksstatistik, KB (värden från den gamla appen, ej verifierade)"
+      },
+      "periods": [
+        {
+          "period": "2024",
+          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "geoVersion": "2020_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 282
+          },
+          "validation": {
+            "status": "testdata",
+            "warnings": [
+              "\"Edsbyn\" tolkat som Ovanåker",
+              "\"Märsta\" tolkat som Sigtuna",
+              "Namnet \"Tornedalen\" matchar ingen kommun och har tagits bort",
+              "Mark saknas helt i källfilen",
+              "Övertorneå saknas helt i källfilen"
+            ],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2024"
+    },
+    {
+      "id": "geografityp_regso",
+      "title": "Typ av geografi",
+      "definition": "Klassificering av området som landsbygd, tätort eller centralort. Källa och år bekräftas i fas 0.",
+      "unit": "kategori",
+      "geoLevel": "RegSO",
+      "cadence": "vid-behov",
+      "group": "Geografi",
+      "categories": {
+        "A": "Landsbygd",
+        "B": "Tätort",
+        "C": "Centralort",
+        "AB": "Landsbygd och tätort",
+        "AC": "Landsbygd och centralort",
+        "BC": "Tätort och centralort",
+        "ABC": "Landsbygd, tätort och centralort"
+      },
+      "source": {
+        "type": "legacy-export",
+        "label": "Okänd källa (värden från den gamla appen, ej verifierade)"
+      },
+      "periods": [
+        {
+          "period": "okand",
+          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "geoVersion": "2020_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3361
+          },
+          "validation": {
+            "status": "testdata",
+            "warnings": [
+              "Ogiltig kategori \"Ä\" för 1780R021, visas som saknad",
+              "Okänd kod 2523R011 borttagen"
+            ],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "okand"
+    },
+    {
+      "id": "utanforskap_regso",
+      "title": "Utanförskapsområde",
+      "definition": "Området finns på regeringens lista över 179 områden på utanförskapets karta, framtagen av SCB och Boverket. Listan korrigerades 10 februari 2026.",
+      "unit": "kategori",
+      "geoLevel": "RegSO",
+      "cadence": "vid-behov",
+      "group": "Geografi",
+      "categories": {
+        "utanforskap": "Utanförskapsområde"
+      },
+      "source": {
+        "type": "manuell-lista",
+        "label": "Regeringskansliet, Lista: 179 områden på utanförskapets karta",
+        "url": "https://www.regeringen.se/regeringens-politik/arbete-mot-utanforskap/lista-179-omraden-pa-utanforskapets-karta/"
+      },
+      "periods": [
+        {
+          "period": "2026-02",
+          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "geoVersion": "2020_v2",
+          "coverage": {
+            "expected": 179,
+            "withValue": 179
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2026-02"
+    }
+  ]
+}
