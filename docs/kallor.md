@@ -23,6 +23,7 @@ Tabellerna innehåller både RegSO 2020-koder (`0114R001`, år t.o.m. 2023) och 
 | Valdeltagande riksdag/region/kommun per RegSO (`valdeltagande_*_regso`) | TAB5748 | Samtliga 18 år och äldre, båda könen. Registerbaserat, avviker något från officiell statistik. | 2018, 2022 (omräknade) |
 | Valdeltagande per kommun (`valdeltagande_*_kommun`) | TAB2707 | Officiellt valdeltagande | 2010–2026 |
 | Låg ekonomisk standard (`lag_ekonomisk_standard_regso`) | TAB6685 | Alla åldrar. Ersätter SEI. Omräknade år viktas med antal personer. | 2011–2024 |
+| Arbetslöshet per kommun och månad (`arbetsloshet_kommun_manad`) | TAB5663 | BAS03: arbetslöshet 20–65 år, preliminär statistik | 2024-01 och framåt, månadsvis |
 | Arbetslöshet (`arbetsloshet_regso`) | TAB6680 | Arbetslösa / arbetskraften, 20–64 år, båda könen. Årligt register (november). | 2020–2024 |
 | Förgymnasial / eftergymnasial utbildning (`utbildning_*_regso`) | TAB6534 | Andel av 25–65 år med känd utbildningsnivå | 2024–2025 |
 | Socioekonomiskt index, avvecklas (`sei_regso`) | TAB6586 | Indexvärdet (000008IT) | 2020–2024 |
@@ -60,7 +61,7 @@ Pipelinen läser bara kolumnerna röster totalt och röstberättigade (2026: bla
 |---|---|---|
 | Regeringens 179 utanförskapsområden (lista 2026-02-10) | `data/manuella-listor/utanforskapsomraden_2026-02.csv` | regeringen.se. Anges på RegSO 2020, översätts till RegSO 2025 med nyckeln. Alla 179 har samma kod i RegSO 2025. |
 
-## Öppna frågor
+## Beslut
 
-1. Kvartalsvis arbetslöshet: SCB har bara årlig registerstatistik per RegSO (TAB6680). Avsåg Max en annan källa, till exempel Arbetsförmedlingen? Tills vidare visas den årliga serien.
-2. Ersättare för SEI: låg ekonomisk standard (TAB6685) används. Försörjningsstöd (TAB5749) är alternativet.
+- Låg ekonomisk standard (TAB6685) ersätter SEI (Max, 2026-11-29).
+- Kvartalsvis arbetslöshet: AKU-tabellen (AM0401A) gäller bara riket och kan inte läggas på kartan. I stället visas BAS per kommun och månad (TAB5663) som komplement till den årliga RegSO-serien.

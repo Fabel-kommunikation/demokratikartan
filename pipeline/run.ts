@@ -43,6 +43,7 @@ const ORDER = [
   "valdeltagande_kommun_kommun",
   "lag_ekonomisk_standard_regso",
   "arbetsloshet_regso",
+  "arbetsloshet_kommun_manad",
   "utbildning_forgymnasial_regso",
   "utbildning_eftergymnasial_regso",
   "sei_regso",
@@ -82,6 +83,7 @@ await step(
 await step(["valdeltagande_riksdag_kommun", "valdeltagande_region_kommun", "valdeltagande_kommun_kommun"], () => scb.valdeltagandeKommun());
 await step(["lag_ekonomisk_standard_regso"], () => scb.lagEkonomiskStandard(key));
 await step(["arbetsloshet_regso"], () => scb.arbetsloshet(key));
+await step(["arbetsloshet_kommun_manad"], () => scb.arbetsloshetKommunManad());
 await step(["utbildning_forgymnasial_regso", "utbildning_eftergymnasial_regso"], () => scb.utbildning());
 await step(["sei_regso"], () => scb.sei(key));
 await step(["studieforbund_deltagare_regso", "studieforbund_per100_regso"], () => partners.studieforbund(areas, popByYear));

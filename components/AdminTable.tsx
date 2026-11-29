@@ -19,7 +19,7 @@ const STATUS_STYLE: Record<string, string> = {
   testdata: "bg-gray-100 text-gray-700 ring-gray-300",
 };
 const STATUS_TEXT: Record<string, string> = { ok: "OK", varning: "Varning", fel: "Fel", testdata: "Testdata" };
-const CADENCE: Record<string, string> = { kvartal: "Kvartal", ar: "År", val: "Vart fjärde år", "vid-behov": "Vid behov" };
+const CADENCE: Record<string, string> = { manad: "Månad", kvartal: "Kvartal", ar: "År", val: "Vart fjärde år", "vid-behov": "Vid behov" };
 
 const dt = (s: string) => new Date(s).toLocaleString("sv-SE", { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Stockholm" });
 

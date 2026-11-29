@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T01:52:21.504Z",
+  "generatedAt": "2026-11-29T01:55:35.591Z",
   "containsTestData": false,
   "datasets": [
     {
@@ -19,7 +19,7 @@
       "periods": [
         {
           "period": "2022",
-          "fetchedAt": "2026-11-29T01:46:36.646Z",
+          "fetchedAt": "2026-11-29T01:55:35.591Z",
           "rawSha256": "02220e73a7f497d02e23e11cc0765b9891f3a11b3738a5750182ca0c2c58a04d",
           "geoVersion": "2025_v2",
           "sourceGeoVersion": "RegSO 2020",
@@ -35,7 +35,7 @@
         },
         {
           "period": "2026",
-          "fetchedAt": "2026-11-29T01:46:36.646Z",
+          "fetchedAt": "2026-11-29T01:55:35.591Z",
           "rawSha256": "6e170f9ae4622659f0fff39a2d5b086dfd9163fd3fe9b914f798ff72a5500231",
           "geoVersion": "2025_v2",
           "coverage": {
@@ -68,7 +68,7 @@
       "periods": [
         {
           "period": "2022",
-          "fetchedAt": "2026-11-29T01:46:36.646Z",
+          "fetchedAt": "2026-11-29T01:55:35.591Z",
           "rawSha256": "6502141d75358cf68010f1790d46f6f6ead41485a41a877da33da5e08ef48950",
           "geoVersion": "2025_v2",
           "sourceGeoVersion": "RegSO 2020",
@@ -84,7 +84,7 @@
         },
         {
           "period": "2026",
-          "fetchedAt": "2026-11-29T01:46:36.646Z",
+          "fetchedAt": "2026-11-29T01:55:35.591Z",
           "rawSha256": "c11ccdf4af5bcb51982dcb8dd03d0b2b6ba42c5519f3b50d487b11d9035802da",
           "geoVersion": "2025_v2",
           "coverage": {
@@ -117,7 +117,7 @@
       "periods": [
         {
           "period": "2022",
-          "fetchedAt": "2026-11-29T01:46:36.646Z",
+          "fetchedAt": "2026-11-29T01:55:35.591Z",
           "rawSha256": "dcc58b187528054c7da3d45cc9588863e65f8c66793255cabaed22dd748a7ae5",
           "geoVersion": "2025_v2",
           "sourceGeoVersion": "RegSO 2020",
@@ -133,7 +133,7 @@
         },
         {
           "period": "2026",
-          "fetchedAt": "2026-11-29T01:46:36.646Z",
+          "fetchedAt": "2026-11-29T01:55:35.591Z",
           "rawSha256": "d66985d11e14483e3aa2615b3156b470ced266964f6772e2208a3a7639a54b7b",
           "geoVersion": "2025_v2",
           "coverage": {
@@ -955,6 +955,536 @@
         }
       ],
       "latestPeriod": "2024"
+    },
+    {
+      "id": "arbetsloshet_kommun_manad",
+      "title": "Arbetslöshet per månad, kommun",
+      "definition": "Andel arbetslösa av arbetskraften 20–65 år per kommun och månad, enligt SCB:s Befolkningens arbetsmarknadsstatus (BAS). Preliminär statistik som kan revideras. Hela kommunen får samma värde på kartan; per RegSO finns bara årliga siffror.",
+      "unit": "procent",
+      "geoLevel": "kommun",
+      "cadence": "manad",
+      "group": "Socioekonomi",
+      "source": {
+        "type": "scb-api",
+        "label": "SCB, Nyckeltal från Befolkningens arbetsmarknadsstatus (BAS), preliminär statistik (TAB5663)",
+        "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/-/TAB5663",
+        "table": "TAB5663"
+      },
+      "periods": [
+        {
+          "period": "2024-01",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2024-02",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2024-03",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2024-04",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2024-05",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2024-06",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2024-07",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2024-08",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2024-09",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2024-10",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2024-11",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2024-12",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2025-01",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2025-02",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2025-03",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2025-04",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2025-05",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2025-06",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2025-07",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2025-08",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2025-09",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2025-10",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2025-11",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2025-12",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2026-01",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2026-02",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2026-03",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2026-04",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2026-05",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2026-06",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2026-07",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2026-08",
+          "fetchedAt": "2026-11-29T01:33:49.828Z",
+          "sourceUpdatedAt": "2026-10-27T07:00:00Z",
+          "rawSha256": "b7f51d62ffafd54d2fad1518e634c2f2daaf06b39100321c5a6a5328f01db9ce",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2026-08"
     },
     {
       "id": "utbildning_forgymnasial_regso",
