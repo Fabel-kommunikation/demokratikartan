@@ -4,13 +4,17 @@
  * innan pipelinen i fas 2 finns. Allt märks som "testdata" i manifestet och
  * sajten visar en tydlig banderoll. Ersätts helt av pipelinen i fas 2.
  *
- * Undantag: utanförskapsområdena läses från data/manuella-listor, som redan
- * är en kontrollerad koppling mot regeringens lista (2026-02-10).
+ * Undantag:
+ * - utanförskapsområdena läses från data/manuella-listor, som redan är en
+ *   kontrollerad koppling mot regeringens lista (2026-02-10).
+ * - studieförbund och typ av geografi läses direkt från partnerfilerna i
+ *   data/partners (originalfilerna från SCB uppdrag, levererade 2026-11-29).
  *
  * Körning: npm run fixtures:build -- <sökväg till Demoraktikartan2>
  */
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
+import ExcelJS from "exceljs";
 import {
   Manifest,
   ManifestDataset,
@@ -104,6 +108,17 @@ function publish(
   );
 }
 
+/** Läser första bladet i en Excelfil som rader med cellvärden. */
+async function xlsxRows(file: string): Promise<unknown[][]> {
+  const wb = new ExcelJS.Workbook();
+  await wb.xlsx.readFile(file);
+  const rows: unknown[][] = [];
+  wb.worksheets[0].eachRow({ includeEmpty: false }, (row) => {
+    rows.push((row.values as unknown[]).slice(1).map((v) => (v && typeof v === "object" && "result" in v ? (v as { result: unknown }).result : v)));
+  });
+  return rows;
+}
+
 const json = (f: string) => JSON.parse(readFileSync(join(legacy, "data/scb_cache", f), "utf8"));
 const csvRows = (f: string) =>
   readFileSync(join(legacy, "data", f), "utf8")
@@ -174,25 +189,30 @@ for (const [val, titel] of [
 }
 
 // Studieförbund (partnerfil från SCB uppdrag)
+const STUDIE_FIL = "data/partners/studieforbund/scb-uppdrag_deltagare-folkbildning-regso_2014-2023-2024.xlsx";
 const studie: Record<string, Record<string, number | null>> = {};
-for (const year of ["2023", "2024"]) {
-  studie[year] = {};
-  for (const r of csvRows(`studieforbund_regso_${year}.csv`)) {
-    if (r[0] === year && r[1]) studie[year][r[1]] = r[3] === "" ? null : Number(r[3]);
-  }
+for (const r of await xlsxRows(STUDIE_FIL)) {
+  const [year, code, , total] = r;
+  if (typeof year !== "number" || typeof code !== "string") continue;
+  (studie[String(year)] ??= {})[code] = typeof total === "number" ? total : null;
 }
 publish(
   {
     id: "studieforbund_deltagare_regso",
     title: "Deltagare i folkbildning",
     definition:
-      "Antal deltagare i studieförbundens verksamhet bland folkbokförda i området. Samma person kan räknas flera gånger. SCB tillför slumpmässig osäkerhet, så låga tal ska tolkas med försiktighet.",
+      "Antal deltagare i studieförbundens verksamhet bland folkbokförda i området den 31 december. Samma person kan räknas flera gånger, och både ledare och deltagare ingår. SCB tillför slumpmässig osäkerhet, så låga tal ska tolkas med försiktighet.",
     unit: "antal",
     geoLevel: "RegSO",
     cadence: "ar",
     group: "Folkbildning",
   },
-  legacySource("Studieförbundsstatistik, SCB uppdrag"),
+  {
+    type: "partner-excel",
+    label: "Studieförbundsstatistik, SCB uppdragstjänster",
+    partner: "SCB uppdragstjänster",
+    file: STUDIE_FIL.split("/").at(-1),
+  },
   studie,
 );
 
@@ -234,16 +254,17 @@ publish(
   bibliotekVarningar,
 );
 
-// Typ av geografi A/B/C
+// Typ av geografi A/B/C (partnerfil från SCB uppdrag)
+const KLASS_FIL = "data/partners/geografityp/scb-uppdrag_regso-klassificering.xlsx";
 const klass: Record<string, string> = {};
-for (const r of csvRows("studieforbund_regso_klassificering.csv")) {
-  if (/^\d{4}R\d{3}$/.test(r[0]) && r[3]) klass[r[0]] = r[3];
+for (const r of await xlsxRows(KLASS_FIL)) {
+  if (typeof r[0] === "string" && /^\d{4}R\d{3}$/.test(r[0]) && typeof r[3] === "string") klass[r[0]] = r[3];
 }
 publish(
   {
     id: "geografityp_regso",
     title: "Typ av geografi",
-    definition: "Klassificering av området som landsbygd, tätort eller centralort. Källa och år bekräftas i fas 0.",
+    definition: "Klassificering av området som landsbygd (A), tätort (B) eller centralort (C), eller en blandning. Definitionen av klasserna bekräftas i fas 0.",
     unit: "kategori",
     geoLevel: "RegSO",
     cadence: "vid-behov",
@@ -258,7 +279,12 @@ publish(
       ABC: "Landsbygd, tätort och centralort",
     },
   },
-  legacySource("Okänd källa"),
+  {
+    type: "partner-excel",
+    label: "RegSO-klassificering, SCB uppdragstjänster",
+    partner: "SCB uppdragstjänster",
+    file: KLASS_FIL.split("/").at(-1),
+  },
   { okand: klass },
 );
 

@@ -39,4 +39,12 @@ npm run geo:build -- <regso.geojson>          # bygg om geometrin
 npm run fixtures:build -- <gammal exportmapp> # bygg om testdatan
 ```
 
-Sajten är helt statisk (`out/`) och kan ligga på valfri webbserver. Ligger den i en undermapp, sätt `NEXT_PUBLIC_BASE_PATH` vid bygget.
+## Publicering
+
+Sajten är helt statisk (`out/`) och kan ligga på valfri webbserver. Den ska ligga i en undermapp, troligen fabel.se/demokratikartan3, och byggs då så här:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/demokratikartan3 npm run build
+```
+
+Kopiera sedan innehållet i `out/` till undermappen på servern. För förhandsvisning av varje pull request kan repot kopplas till Vercel, som bygger utan undermapp.

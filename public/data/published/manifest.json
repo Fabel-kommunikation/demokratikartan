@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T23:40:06.667Z",
+  "generatedAt": "2026-11-29T00:09:25.226Z",
   "containsTestData": true,
   "datasets": [
     {
@@ -17,7 +17,7 @@
       "periods": [
         {
           "period": "2024",
-          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "fetchedAt": "2026-11-29T00:09:25.226Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 3363,
@@ -47,7 +47,7 @@
       "periods": [
         {
           "period": "2024",
-          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "fetchedAt": "2026-11-29T00:09:25.226Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 3363,
@@ -79,7 +79,7 @@
       "periods": [
         {
           "period": "2023",
-          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "fetchedAt": "2026-11-29T00:09:25.226Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 3363,
@@ -109,7 +109,7 @@
       "periods": [
         {
           "period": "2022",
-          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "fetchedAt": "2026-11-29T00:09:25.226Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 3363,
@@ -139,7 +139,7 @@
       "periods": [
         {
           "period": "2022",
-          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "fetchedAt": "2026-11-29T00:09:25.226Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 3363,
@@ -169,7 +169,7 @@
       "periods": [
         {
           "period": "2022",
-          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "fetchedAt": "2026-11-29T00:09:25.226Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 3363,
@@ -187,19 +187,38 @@
     {
       "id": "studieforbund_deltagare_regso",
       "title": "Deltagare i folkbildning",
-      "definition": "Antal deltagare i studieförbundens verksamhet bland folkbokförda i området. Samma person kan räknas flera gånger. SCB tillför slumpmässig osäkerhet, så låga tal ska tolkas med försiktighet.",
+      "definition": "Antal deltagare i studieförbundens verksamhet bland folkbokförda i området den 31 december. Samma person kan räknas flera gånger, och både ledare och deltagare ingår. SCB tillför slumpmässig osäkerhet, så låga tal ska tolkas med försiktighet.",
       "unit": "antal",
       "geoLevel": "RegSO",
       "cadence": "ar",
       "group": "Folkbildning",
       "source": {
-        "type": "legacy-export",
-        "label": "Studieförbundsstatistik, SCB uppdrag (värden från den gamla appen, ej verifierade)"
+        "type": "partner-excel",
+        "label": "Studieförbundsstatistik, SCB uppdragstjänster",
+        "partner": "SCB uppdragstjänster",
+        "file": "scb-uppdrag_deltagare-folkbildning-regso_2014-2023-2024.xlsx"
       },
       "periods": [
         {
+          "period": "2014",
+          "fetchedAt": "2026-11-29T00:09:25.226Z",
+          "geoVersion": "2020_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3362
+          },
+          "validation": {
+            "status": "testdata",
+            "warnings": [
+              "Okänd kod 2523R011 borttagen",
+              "Okänd kod 9999R999 borttagen"
+            ],
+            "errors": []
+          }
+        },
+        {
           "period": "2023",
-          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "fetchedAt": "2026-11-29T00:09:25.226Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 3363,
@@ -216,7 +235,7 @@
         },
         {
           "period": "2024",
-          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "fetchedAt": "2026-11-29T00:09:25.226Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 3363,
@@ -249,7 +268,7 @@
       "periods": [
         {
           "period": "2024",
-          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "fetchedAt": "2026-11-29T00:09:25.226Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 290,
@@ -273,7 +292,7 @@
     {
       "id": "geografityp_regso",
       "title": "Typ av geografi",
-      "definition": "Klassificering av området som landsbygd, tätort eller centralort. Källa och år bekräftas i fas 0.",
+      "definition": "Klassificering av området som landsbygd (A), tätort (B) eller centralort (C), eller en blandning. Definitionen av klasserna bekräftas i fas 0.",
       "unit": "kategori",
       "geoLevel": "RegSO",
       "cadence": "vid-behov",
@@ -288,13 +307,15 @@
         "ABC": "Landsbygd, tätort och centralort"
       },
       "source": {
-        "type": "legacy-export",
-        "label": "Okänd källa (värden från den gamla appen, ej verifierade)"
+        "type": "partner-excel",
+        "label": "RegSO-klassificering, SCB uppdragstjänster",
+        "partner": "SCB uppdragstjänster",
+        "file": "scb-uppdrag_regso-klassificering.xlsx"
       },
       "periods": [
         {
           "period": "okand",
-          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "fetchedAt": "2026-11-29T00:09:25.226Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 3363,
@@ -331,7 +352,7 @@
       "periods": [
         {
           "period": "2026-02",
-          "fetchedAt": "2026-11-28T23:40:06.667Z",
+          "fetchedAt": "2026-11-29T00:09:25.226Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 179,
