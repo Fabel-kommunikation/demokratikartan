@@ -1,7 +1,154 @@
 {
-  "generatedAt": "2026-11-29T01:33:49.828Z",
+  "generatedAt": "2026-11-29T01:55:35.591Z",
   "containsTestData": false,
   "datasets": [
+    {
+      "id": "valdeltagande_riksdag_regso_skattning",
+      "title": "Valdeltagande i riksdagsvalet, uppskattning",
+      "definition": "Tillfällig uppskattning i väntan på SCB. Valmyndighetens slutliga valdeltagande per valdistrikt har fördelats på RegSO efter var de röstberättigade bor. När metoden testades på 2022 års val avvek den i hälften av områdena högst 1,3 procentenheter från SCB:s siffror och i nio av tio områden högst 3,8. Här räknas utlandssvenskar med, som i den officiella valstatistiken. Därför ligger uppskattningen i genomsnitt 1,2 procentenheter lägre än SCB:s mått, som bara räknar folkbokförda. Jämför 2026 med 2022 i det här måttet.",
+      "unit": "procent",
+      "geoLevel": "RegSO",
+      "cadence": "val",
+      "group": "Demokrati",
+      "provisional": "Tillfällig uppskattning från valdistrikt. Ersätts när SCB publicerar valdeltagandet 2026 per RegSO.",
+      "source": {
+        "type": "valmyndigheten",
+        "label": "Valmyndigheten, slutligt valdeltagande och gränser per valdistrikt (bearbetat)",
+        "url": "https://www.val.se/valresultat-och-statistik/statistik-och-data/radata-val-2026"
+      },
+      "periods": [
+        {
+          "period": "2022",
+          "fetchedAt": "2026-11-29T01:55:35.591Z",
+          "rawSha256": "02220e73a7f497d02e23e11cc0765b9891f3a11b3738a5750182ca0c2c58a04d",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2026",
+          "fetchedAt": "2026-11-29T01:55:35.591Z",
+          "rawSha256": "6e170f9ae4622659f0fff39a2d5b086dfd9163fd3fe9b914f798ff72a5500231",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2026"
+    },
+    {
+      "id": "valdeltagande_region_regso_skattning",
+      "title": "Valdeltagande i regionvalet, uppskattning",
+      "definition": "Tillfällig uppskattning i väntan på SCB. Valmyndighetens slutliga valdeltagande per valdistrikt har fördelats på RegSO efter var de röstberättigade bor. När metoden testades på 2022 års val avvek den i hälften av områdena högst 0,9 procentenheter från SCB:s siffror och i nio av tio områden högst 3,2. Jämför helst 2026 med 2022 i det här måttet, eftersom båda åren är räknade på samma sätt.",
+      "unit": "procent",
+      "geoLevel": "RegSO",
+      "cadence": "val",
+      "group": "Demokrati",
+      "provisional": "Tillfällig uppskattning från valdistrikt. Ersätts när SCB publicerar valdeltagandet 2026 per RegSO.",
+      "source": {
+        "type": "valmyndigheten",
+        "label": "Valmyndigheten, slutligt valdeltagande och gränser per valdistrikt (bearbetat)",
+        "url": "https://www.val.se/valresultat-och-statistik/statistik-och-data/radata-val-2026"
+      },
+      "periods": [
+        {
+          "period": "2022",
+          "fetchedAt": "2026-11-29T01:55:35.591Z",
+          "rawSha256": "6502141d75358cf68010f1790d46f6f6ead41485a41a877da33da5e08ef48950",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3351
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2026",
+          "fetchedAt": "2026-11-29T01:55:35.591Z",
+          "rawSha256": "c11ccdf4af5bcb51982dcb8dd03d0b2b6ba42c5519f3b50d487b11d9035802da",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3351
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2026"
+    },
+    {
+      "id": "valdeltagande_kommun_regso_skattning",
+      "title": "Valdeltagande i kommunvalet, uppskattning",
+      "definition": "Tillfällig uppskattning i väntan på SCB. Valmyndighetens slutliga valdeltagande per valdistrikt har fördelats på RegSO efter var de röstberättigade bor. När metoden testades på 2022 års val avvek den i hälften av områdena högst 0,9 procentenheter från SCB:s siffror och i nio av tio områden högst 3,2. Jämför helst 2026 med 2022 i det här måttet, eftersom båda åren är räknade på samma sätt.",
+      "unit": "procent",
+      "geoLevel": "RegSO",
+      "cadence": "val",
+      "group": "Demokrati",
+      "provisional": "Tillfällig uppskattning från valdistrikt. Ersätts när SCB publicerar valdeltagandet 2026 per RegSO.",
+      "source": {
+        "type": "valmyndigheten",
+        "label": "Valmyndigheten, slutligt valdeltagande och gränser per valdistrikt (bearbetat)",
+        "url": "https://www.val.se/valresultat-och-statistik/statistik-och-data/radata-val-2026"
+      },
+      "periods": [
+        {
+          "period": "2022",
+          "fetchedAt": "2026-11-29T01:55:35.591Z",
+          "rawSha256": "dcc58b187528054c7da3d45cc9588863e65f8c66793255cabaed22dd748a7ae5",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2026",
+          "fetchedAt": "2026-11-29T01:55:35.591Z",
+          "rawSha256": "d66985d11e14483e3aa2615b3156b470ced266964f6772e2208a3a7639a54b7b",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2026"
+    },
     {
       "id": "valdeltagande_riksdag_regso",
       "title": "Valdeltagande i riksdagsvalet",
