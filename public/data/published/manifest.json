@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T00:09:25.226Z",
+  "generatedAt": "2026-11-29T00:18:16.078Z",
   "containsTestData": true,
   "datasets": [
     {
@@ -17,7 +17,7 @@
       "periods": [
         {
           "period": "2024",
-          "fetchedAt": "2026-11-29T00:09:25.226Z",
+          "fetchedAt": "2026-11-29T00:18:16.078Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 3363,
@@ -47,7 +47,7 @@
       "periods": [
         {
           "period": "2024",
-          "fetchedAt": "2026-11-29T00:09:25.226Z",
+          "fetchedAt": "2026-11-29T00:18:16.078Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 3363,
@@ -79,7 +79,7 @@
       "periods": [
         {
           "period": "2023",
-          "fetchedAt": "2026-11-29T00:09:25.226Z",
+          "fetchedAt": "2026-11-29T00:18:16.078Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 3363,
@@ -109,7 +109,7 @@
       "periods": [
         {
           "period": "2022",
-          "fetchedAt": "2026-11-29T00:09:25.226Z",
+          "fetchedAt": "2026-11-29T00:18:16.078Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 3363,
@@ -139,7 +139,7 @@
       "periods": [
         {
           "period": "2022",
-          "fetchedAt": "2026-11-29T00:09:25.226Z",
+          "fetchedAt": "2026-11-29T00:18:16.078Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 3363,
@@ -169,7 +169,7 @@
       "periods": [
         {
           "period": "2022",
-          "fetchedAt": "2026-11-29T00:09:25.226Z",
+          "fetchedAt": "2026-11-29T00:18:16.078Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 3363,
@@ -201,7 +201,7 @@
       "periods": [
         {
           "period": "2014",
-          "fetchedAt": "2026-11-29T00:09:25.226Z",
+          "fetchedAt": "2026-11-29T00:18:16.078Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 3363,
@@ -218,7 +218,7 @@
         },
         {
           "period": "2023",
-          "fetchedAt": "2026-11-29T00:09:25.226Z",
+          "fetchedAt": "2026-11-29T00:18:16.078Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 3363,
@@ -235,7 +235,7 @@
         },
         {
           "period": "2024",
-          "fetchedAt": "2026-11-29T00:09:25.226Z",
+          "fetchedAt": "2026-11-29T00:18:16.078Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 3363,
@@ -268,7 +268,7 @@
       "periods": [
         {
           "period": "2024",
-          "fetchedAt": "2026-11-29T00:09:25.226Z",
+          "fetchedAt": "2026-11-29T00:18:16.078Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 290,
@@ -292,7 +292,7 @@
     {
       "id": "geografityp_regso",
       "title": "Typ av geografi",
-      "definition": "Klassificering av området som landsbygd (A), tätort (B) eller centralort (C), eller en blandning. Definitionen av klasserna bekräftas i fas 0.",
+      "definition": "Klassificering av området som landsbygd (A), tätort (B) eller centralort (C), eller en blandning av dem.",
       "unit": "kategori",
       "geoLevel": "RegSO",
       "cadence": "vid-behov",
@@ -315,7 +315,7 @@
       "periods": [
         {
           "period": "okand",
-          "fetchedAt": "2026-11-29T00:09:25.226Z",
+          "fetchedAt": "2026-11-29T00:18:16.078Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 3363,
@@ -352,7 +352,7 @@
       "periods": [
         {
           "period": "2026-02",
-          "fetchedAt": "2026-11-29T00:09:25.226Z",
+          "fetchedAt": "2026-11-29T00:18:16.078Z",
           "geoVersion": "2020_v2",
           "coverage": {
             "expected": 179,

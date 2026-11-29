@@ -264,7 +264,7 @@ publish(
   {
     id: "geografityp_regso",
     title: "Typ av geografi",
-    definition: "Klassificering av området som landsbygd (A), tätort (B) eller centralort (C), eller en blandning. Definitionen av klasserna bekräftas i fas 0.",
+    definition: "Klassificering av området som landsbygd (A), tätort (B) eller centralort (C), eller en blandning av dem.",
     unit: "kategori",
     geoLevel: "RegSO",
     cadence: "vid-behov",
