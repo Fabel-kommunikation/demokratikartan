@@ -1,122 +1,52 @@
 {
-  "generatedAt": "2026-11-29T00:18:16.078Z",
-  "containsTestData": true,
+  "generatedAt": "2026-11-29T01:11:51.525Z",
+  "containsTestData": false,
   "datasets": [
-    {
-      "id": "arbetsloshet_andel_regso",
-      "title": "Arbetslösa (andel)",
-      "definition": "Andel arbetslösa av befolkningen. Exakt SCB-tabell och åldersgrupp bekräftas i fas 0.",
-      "unit": "procent",
-      "geoLevel": "RegSO",
-      "cadence": "kvartal",
-      "group": "Socioekonomi",
-      "source": {
-        "type": "legacy-export",
-        "label": "SCB (värden från den gamla appen, ej verifierade)"
-      },
-      "periods": [
-        {
-          "period": "2024",
-          "fetchedAt": "2026-11-29T00:18:16.078Z",
-          "geoVersion": "2020_v2",
-          "coverage": {
-            "expected": 3363,
-            "withValue": 3363
-          },
-          "validation": {
-            "status": "testdata",
-            "warnings": [],
-            "errors": []
-          }
-        }
-      ],
-      "latestPeriod": "2024"
-    },
-    {
-      "id": "utbildning_regso",
-      "title": "Utbildningsnivå",
-      "definition": "Värdet i den gamla appen kallades \"andel med gymnasiekompetens\". Vilket mått det är bekräftas i fas 0.",
-      "unit": "procent",
-      "geoLevel": "RegSO",
-      "cadence": "ar",
-      "group": "Socioekonomi",
-      "source": {
-        "type": "legacy-export",
-        "label": "SCB (värden från den gamla appen, ej verifierade)"
-      },
-      "periods": [
-        {
-          "period": "2024",
-          "fetchedAt": "2026-11-29T00:18:16.078Z",
-          "geoVersion": "2020_v2",
-          "coverage": {
-            "expected": 3363,
-            "withValue": 3362
-          },
-          "validation": {
-            "status": "testdata",
-            "warnings": [
-              "Okänd kod 2523R011 borttagen"
-            ],
-            "errors": []
-          }
-        }
-      ],
-      "latestPeriod": "2024"
-    },
-    {
-      "id": "sei_regso",
-      "title": "Socioekonomiskt index",
-      "definition": "Måttets definition är oklar i den gamla appen och bekräftas i fas 0. Filerna för 2022 och 2023 var identiska, därför visas bara 2023.",
-      "unit": "index",
-      "geoLevel": "RegSO",
-      "cadence": "ar",
-      "group": "Socioekonomi",
-      "source": {
-        "type": "legacy-export",
-        "label": "SCB (värden från den gamla appen, ej verifierade)"
-      },
-      "periods": [
-        {
-          "period": "2023",
-          "fetchedAt": "2026-11-29T00:18:16.078Z",
-          "geoVersion": "2020_v2",
-          "coverage": {
-            "expected": 3363,
-            "withValue": 3363
-          },
-          "validation": {
-            "status": "testdata",
-            "warnings": [],
-            "errors": []
-          }
-        }
-      ],
-      "latestPeriod": "2023"
-    },
     {
       "id": "valdeltagande_riksdag_regso",
       "title": "Valdeltagande i riksdagsvalet",
-      "definition": "Andel röstberättigade som röstade i riksdagsvalet. 2026 års siffror per RegSO är ännu inte publicerade av SCB.",
+      "definition": "Andel röstberättigade 18 år och äldre som röstade i riksdagsvalet, efter var de var folkbokförda den 31 december valåret. Siffrorna avviker något från den officiella valstatistiken. SCB publicerar 2026 års siffror per RegSO först om några år.",
       "unit": "procent",
       "geoLevel": "RegSO",
       "cadence": "val",
       "group": "Demokrati",
       "source": {
-        "type": "legacy-export",
-        "label": "SCB (värden från den gamla appen, ej verifierade)"
+        "type": "scb-api",
+        "label": "SCB, Valdeltagande i val till riksdag, kommun och region efter RegSO (TAB5748)",
+        "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/-/TAB5748",
+        "table": "TAB5748"
       },
       "periods": [
         {
+          "period": "2018",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2025-05-20T06:00:00Z",
+          "rawSha256": "7cd902f109e99ef18832d49644c8bde52e5bf67f3684f0efd9aa96fc349e4725",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
           "period": "2022",
-          "fetchedAt": "2026-11-29T00:18:16.078Z",
-          "geoVersion": "2020_v2",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2025-05-20T06:00:00Z",
+          "rawSha256": "7cd902f109e99ef18832d49644c8bde52e5bf67f3684f0efd9aa96fc349e4725",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
           "coverage": {
             "expected": 3363,
             "withValue": 3359
           },
           "validation": {
-            "status": "testdata",
+            "status": "ok",
             "warnings": [],
             "errors": []
           }
@@ -127,26 +57,48 @@
     {
       "id": "valdeltagande_region_regso",
       "title": "Valdeltagande i regionvalet",
-      "definition": "Andel röstberättigade som röstade i regionvalet. 2026 års siffror per RegSO är ännu inte publicerade av SCB.",
+      "definition": "Andel röstberättigade 18 år och äldre som röstade i regionvalet, efter var de var folkbokförda den 31 december valåret. Siffrorna avviker något från den officiella valstatistiken. SCB publicerar 2026 års siffror per RegSO först om några år.",
       "unit": "procent",
       "geoLevel": "RegSO",
       "cadence": "val",
       "group": "Demokrati",
       "source": {
-        "type": "legacy-export",
-        "label": "SCB (värden från den gamla appen, ej verifierade)"
+        "type": "scb-api",
+        "label": "SCB, Valdeltagande i val till riksdag, kommun och region efter RegSO (TAB5748)",
+        "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/-/TAB5748",
+        "table": "TAB5748"
       },
       "periods": [
         {
+          "period": "2018",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2025-05-20T06:00:00Z",
+          "rawSha256": "7cd902f109e99ef18832d49644c8bde52e5bf67f3684f0efd9aa96fc349e4725",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3351
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
           "period": "2022",
-          "fetchedAt": "2026-11-29T00:18:16.078Z",
-          "geoVersion": "2020_v2",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2025-05-20T06:00:00Z",
+          "rawSha256": "7cd902f109e99ef18832d49644c8bde52e5bf67f3684f0efd9aa96fc349e4725",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
           "coverage": {
             "expected": 3363,
             "withValue": 3347
           },
           "validation": {
-            "status": "testdata",
+            "status": "ok",
             "warnings": [],
             "errors": []
           }
@@ -157,26 +109,48 @@
     {
       "id": "valdeltagande_kommun_regso",
       "title": "Valdeltagande i kommunvalet",
-      "definition": "Andel röstberättigade som röstade i kommunvalet. 2026 års siffror per RegSO är ännu inte publicerade av SCB.",
+      "definition": "Andel röstberättigade 18 år och äldre som röstade i kommunvalet, efter var de var folkbokförda den 31 december valåret. Siffrorna avviker något från den officiella valstatistiken. SCB publicerar 2026 års siffror per RegSO först om några år.",
       "unit": "procent",
       "geoLevel": "RegSO",
       "cadence": "val",
       "group": "Demokrati",
       "source": {
-        "type": "legacy-export",
-        "label": "SCB (värden från den gamla appen, ej verifierade)"
+        "type": "scb-api",
+        "label": "SCB, Valdeltagande i val till riksdag, kommun och region efter RegSO (TAB5748)",
+        "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/-/TAB5748",
+        "table": "TAB5748"
       },
       "periods": [
         {
+          "period": "2018",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2025-05-20T06:00:00Z",
+          "rawSha256": "7cd902f109e99ef18832d49644c8bde52e5bf67f3684f0efd9aa96fc349e4725",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
           "period": "2022",
-          "fetchedAt": "2026-11-29T00:18:16.078Z",
-          "geoVersion": "2020_v2",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2025-05-20T06:00:00Z",
+          "rawSha256": "7cd902f109e99ef18832d49644c8bde52e5bf67f3684f0efd9aa96fc349e4725",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
           "coverage": {
             "expected": 3363,
             "withValue": 3359
           },
           "validation": {
-            "status": "testdata",
+            "status": "ok",
             "warnings": [],
             "errors": []
           }
@@ -185,8 +159,926 @@
       "latestPeriod": "2022"
     },
     {
+      "id": "valdeltagande_riksdag_kommun",
+      "title": "Valdeltagande i riksdagsvalet, kommun",
+      "definition": "Officiellt valdeltagande i riksdagsvalet per kommun: andel röstberättigade som röstade. Hela kommunen får samma värde på kartan.",
+      "unit": "procent",
+      "geoLevel": "kommun",
+      "cadence": "val",
+      "group": "Demokrati",
+      "source": {
+        "type": "scb-api",
+        "label": "SCB, Valdeltagande i riksdags-, region- och kommunfullmäktigval efter region (TAB2707)",
+        "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/-/TAB2707",
+        "table": "TAB2707"
+      },
+      "periods": [
+        {
+          "period": "2010",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-11-23T07:00:00Z",
+          "rawSha256": "1b58c3fa81bda521c811d903cc79d4c7f0afd93041982624c1394f79f21c4210",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2014",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-11-23T07:00:00Z",
+          "rawSha256": "1b58c3fa81bda521c811d903cc79d4c7f0afd93041982624c1394f79f21c4210",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2018",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-11-23T07:00:00Z",
+          "rawSha256": "1b58c3fa81bda521c811d903cc79d4c7f0afd93041982624c1394f79f21c4210",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2022",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-11-23T07:00:00Z",
+          "rawSha256": "1b58c3fa81bda521c811d903cc79d4c7f0afd93041982624c1394f79f21c4210",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2026",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-11-23T07:00:00Z",
+          "rawSha256": "1b58c3fa81bda521c811d903cc79d4c7f0afd93041982624c1394f79f21c4210",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2026"
+    },
+    {
+      "id": "valdeltagande_region_kommun",
+      "title": "Valdeltagande i regionvalet, kommun",
+      "definition": "Officiellt valdeltagande i regionvalet per kommun: andel röstberättigade som röstade. Hela kommunen får samma värde på kartan.",
+      "unit": "procent",
+      "geoLevel": "kommun",
+      "cadence": "val",
+      "group": "Demokrati",
+      "source": {
+        "type": "scb-api",
+        "label": "SCB, Valdeltagande i riksdags-, region- och kommunfullmäktigval efter region (TAB2707)",
+        "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/-/TAB2707",
+        "table": "TAB2707"
+      },
+      "periods": [
+        {
+          "period": "2010",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-11-23T07:00:00Z",
+          "rawSha256": "1b58c3fa81bda521c811d903cc79d4c7f0afd93041982624c1394f79f21c4210",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 289
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2014",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-11-23T07:00:00Z",
+          "rawSha256": "1b58c3fa81bda521c811d903cc79d4c7f0afd93041982624c1394f79f21c4210",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 289
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2018",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-11-23T07:00:00Z",
+          "rawSha256": "1b58c3fa81bda521c811d903cc79d4c7f0afd93041982624c1394f79f21c4210",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 289
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2022",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-11-23T07:00:00Z",
+          "rawSha256": "1b58c3fa81bda521c811d903cc79d4c7f0afd93041982624c1394f79f21c4210",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 289
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2026",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-11-23T07:00:00Z",
+          "rawSha256": "1b58c3fa81bda521c811d903cc79d4c7f0afd93041982624c1394f79f21c4210",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 289
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2026"
+    },
+    {
+      "id": "valdeltagande_kommun_kommun",
+      "title": "Valdeltagande i kommunvalet, kommun",
+      "definition": "Officiellt valdeltagande i kommunvalet per kommun: andel röstberättigade som röstade. Hela kommunen får samma värde på kartan.",
+      "unit": "procent",
+      "geoLevel": "kommun",
+      "cadence": "val",
+      "group": "Demokrati",
+      "source": {
+        "type": "scb-api",
+        "label": "SCB, Valdeltagande i riksdags-, region- och kommunfullmäktigval efter region (TAB2707)",
+        "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/-/TAB2707",
+        "table": "TAB2707"
+      },
+      "periods": [
+        {
+          "period": "2010",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-11-23T07:00:00Z",
+          "rawSha256": "1b58c3fa81bda521c811d903cc79d4c7f0afd93041982624c1394f79f21c4210",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2014",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-11-23T07:00:00Z",
+          "rawSha256": "1b58c3fa81bda521c811d903cc79d4c7f0afd93041982624c1394f79f21c4210",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2018",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-11-23T07:00:00Z",
+          "rawSha256": "1b58c3fa81bda521c811d903cc79d4c7f0afd93041982624c1394f79f21c4210",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2022",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-11-23T07:00:00Z",
+          "rawSha256": "1b58c3fa81bda521c811d903cc79d4c7f0afd93041982624c1394f79f21c4210",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2026",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-11-23T07:00:00Z",
+          "rawSha256": "1b58c3fa81bda521c811d903cc79d4c7f0afd93041982624c1394f79f21c4210",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 290,
+            "withValue": 290
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2026"
+    },
+    {
+      "id": "lag_ekonomisk_standard_regso",
+      "title": "Låg ekonomisk standard",
+      "definition": "Andel personer som lever i hushåll med en ekonomisk standard under 60 procent av medianen för riket (disponibel inkomst per konsumtionsenhet). Ersätter socioekonomiskt index, som SCB avvecklar.",
+      "unit": "procent",
+      "geoLevel": "RegSO",
+      "cadence": "ar",
+      "group": "Socioekonomi",
+      "source": {
+        "type": "scb-api",
+        "label": "SCB, Låg respektive hög ekonomisk standard efter region (TAB6685)",
+        "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/-/TAB6685",
+        "table": "TAB6685"
+      },
+      "periods": [
+        {
+          "period": "2011",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-01-20T07:00:00Z",
+          "rawSha256": "409fb1fafac8de8d0d89b16c791403d87c408ef138ded5a1b9cd7c97498a3370",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3360
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2012",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-01-20T07:00:00Z",
+          "rawSha256": "409fb1fafac8de8d0d89b16c791403d87c408ef138ded5a1b9cd7c97498a3370",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3362
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2013",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-01-20T07:00:00Z",
+          "rawSha256": "409fb1fafac8de8d0d89b16c791403d87c408ef138ded5a1b9cd7c97498a3370",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3362
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2014",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-01-20T07:00:00Z",
+          "rawSha256": "409fb1fafac8de8d0d89b16c791403d87c408ef138ded5a1b9cd7c97498a3370",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2015",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-01-20T07:00:00Z",
+          "rawSha256": "409fb1fafac8de8d0d89b16c791403d87c408ef138ded5a1b9cd7c97498a3370",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2016",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-01-20T07:00:00Z",
+          "rawSha256": "409fb1fafac8de8d0d89b16c791403d87c408ef138ded5a1b9cd7c97498a3370",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2017",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-01-20T07:00:00Z",
+          "rawSha256": "409fb1fafac8de8d0d89b16c791403d87c408ef138ded5a1b9cd7c97498a3370",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2018",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-01-20T07:00:00Z",
+          "rawSha256": "409fb1fafac8de8d0d89b16c791403d87c408ef138ded5a1b9cd7c97498a3370",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2019",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-01-20T07:00:00Z",
+          "rawSha256": "409fb1fafac8de8d0d89b16c791403d87c408ef138ded5a1b9cd7c97498a3370",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2020",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-01-20T07:00:00Z",
+          "rawSha256": "409fb1fafac8de8d0d89b16c791403d87c408ef138ded5a1b9cd7c97498a3370",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2021",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-01-20T07:00:00Z",
+          "rawSha256": "409fb1fafac8de8d0d89b16c791403d87c408ef138ded5a1b9cd7c97498a3370",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2022",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-01-20T07:00:00Z",
+          "rawSha256": "409fb1fafac8de8d0d89b16c791403d87c408ef138ded5a1b9cd7c97498a3370",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2023",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-01-20T07:00:00Z",
+          "rawSha256": "409fb1fafac8de8d0d89b16c791403d87c408ef138ded5a1b9cd7c97498a3370",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2024",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-01-20T07:00:00Z",
+          "rawSha256": "409fb1fafac8de8d0d89b16c791403d87c408ef138ded5a1b9cd7c97498a3370",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2024"
+    },
+    {
+      "id": "arbetsloshet_regso",
+      "title": "Arbetslöshet",
+      "definition": "Andel arbetslösa av arbetskraften (sysselsatta och arbetslösa), 20–64 år, enligt SCB:s årliga register (november). Det är inte samma sak som Arbetsförmedlingens månadssiffror.",
+      "unit": "procent",
+      "geoLevel": "RegSO",
+      "cadence": "ar",
+      "group": "Socioekonomi",
+      "source": {
+        "type": "scb-api",
+        "label": "SCB, Arbetsmarknadsstatus efter bostadens belägenhet, årligt register (TAB6680)",
+        "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/-/TAB6680",
+        "table": "TAB6680"
+      },
+      "periods": [
+        {
+          "period": "2020",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2025-11-28T07:00:00Z",
+          "rawSha256": "c98f507479b95653d1c0d26284ebf1aa7d6e05c2288ae18375aed33c116babdd",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2021",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2025-11-28T07:00:00Z",
+          "rawSha256": "c98f507479b95653d1c0d26284ebf1aa7d6e05c2288ae18375aed33c116babdd",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2022",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2025-11-28T07:00:00Z",
+          "rawSha256": "c98f507479b95653d1c0d26284ebf1aa7d6e05c2288ae18375aed33c116babdd",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2023",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2025-11-28T07:00:00Z",
+          "rawSha256": "c98f507479b95653d1c0d26284ebf1aa7d6e05c2288ae18375aed33c116babdd",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2024",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2025-11-28T07:00:00Z",
+          "rawSha256": "c98f507479b95653d1c0d26284ebf1aa7d6e05c2288ae18375aed33c116babdd",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2024"
+    },
+    {
+      "id": "utbildning_forgymnasial_regso",
+      "title": "Förgymnasial utbildning",
+      "definition": "Andel av befolkningen 25–65 år vars högsta utbildning är förgymnasial (grundskola eller motsvarande). Personer utan känd utbildningsnivå räknas inte med i nämnaren.",
+      "unit": "procent",
+      "geoLevel": "RegSO",
+      "cadence": "ar",
+      "group": "Socioekonomi",
+      "source": {
+        "type": "scb-api",
+        "label": "SCB, Befolkning 25–65 år efter region och utbildningsnivå (TAB6534)",
+        "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/-/TAB6534",
+        "table": "TAB6534"
+      },
+      "periods": [
+        {
+          "period": "2024",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-04-27T06:00:00Z",
+          "rawSha256": "045a44cd284c009d0a05ce565d5b8be7001314c2f6b34584775e8655ed26ec06",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2025",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-04-27T06:00:00Z",
+          "rawSha256": "045a44cd284c009d0a05ce565d5b8be7001314c2f6b34584775e8655ed26ec06",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2025"
+    },
+    {
+      "id": "utbildning_eftergymnasial_regso",
+      "title": "Eftergymnasial utbildning",
+      "definition": "Andel av befolkningen 25–65 år med eftergymnasial utbildning, oavsett längd. Personer utan känd utbildningsnivå räknas inte med i nämnaren.",
+      "unit": "procent",
+      "geoLevel": "RegSO",
+      "cadence": "ar",
+      "group": "Socioekonomi",
+      "source": {
+        "type": "scb-api",
+        "label": "SCB, Befolkning 25–65 år efter region och utbildningsnivå (TAB6534)",
+        "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/-/TAB6534",
+        "table": "TAB6534"
+      },
+      "periods": [
+        {
+          "period": "2024",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-04-27T06:00:00Z",
+          "rawSha256": "045a44cd284c009d0a05ce565d5b8be7001314c2f6b34584775e8655ed26ec06",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2025",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-04-27T06:00:00Z",
+          "rawSha256": "045a44cd284c009d0a05ce565d5b8be7001314c2f6b34584775e8655ed26ec06",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2025"
+    },
+    {
+      "id": "sei_regso",
+      "title": "Socioekonomiskt index (avvecklas)",
+      "definition": "SCB:s socioekonomiska index: medelvärdet av andelen med låg ekonomisk standard, andelen med förgymnasial utbildning och andelen med långvarigt ekonomiskt bistånd eller arbetslöshet. Högre värde betyder större utmaningar. SCB avvecklar indexet; använd låg ekonomisk standard i stället.",
+      "unit": "index",
+      "geoLevel": "RegSO",
+      "cadence": "ar",
+      "group": "Socioekonomi",
+      "source": {
+        "type": "scb-api",
+        "label": "SCB, Socioekonomiskt index efter RegSO (TAB6586)",
+        "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/-/TAB6586",
+        "table": "TAB6586"
+      },
+      "periods": [
+        {
+          "period": "2020",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-06-23T06:00:00Z",
+          "rawSha256": "fae7c00e6273f7e101227deb390b08379cbd04c576a6c9545e4c50ed040c0dfe",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2021",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-06-23T06:00:00Z",
+          "rawSha256": "fae7c00e6273f7e101227deb390b08379cbd04c576a6c9545e4c50ed040c0dfe",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2022",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-06-23T06:00:00Z",
+          "rawSha256": "fae7c00e6273f7e101227deb390b08379cbd04c576a6c9545e4c50ed040c0dfe",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2023",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-06-23T06:00:00Z",
+          "rawSha256": "fae7c00e6273f7e101227deb390b08379cbd04c576a6c9545e4c50ed040c0dfe",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2024",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-06-23T06:00:00Z",
+          "rawSha256": "fae7c00e6273f7e101227deb390b08379cbd04c576a6c9545e4c50ed040c0dfe",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3362
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2024"
+    },
+    {
+      "id": "studieforbund_per100_regso",
+      "title": "Deltagare i studieförbund per 100 invånare",
+      "definition": "Antal deltagare i studieförbundens verksamhet per 100 folkbokförda i området samma år. Samma person kan räknas flera gånger, och både ledare och deltagare ingår. SCB tillför slumpmässig osäkerhet, så låga tal ska tolkas med försiktighet.",
+      "unit": "per100inv",
+      "geoLevel": "RegSO",
+      "cadence": "ar",
+      "group": "Folkbildning",
+      "source": {
+        "type": "partner-excel",
+        "label": "Studieförbundsstatistik, SCB uppdragstjänster",
+        "partner": "SCB uppdragstjänster",
+        "file": "scb-uppdrag_deltagare-folkbildning-regso_2014-2023-2024.xlsx"
+      },
+      "periods": [
+        {
+          "period": "2014",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "rawSha256": "271d2db9d9b22a41644c2130b383a9cd92345dc52c76f3200721ab59ecd1d055",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2023",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "rawSha256": "271d2db9d9b22a41644c2130b383a9cd92345dc52c76f3200721ab59ecd1d055",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2024",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "rawSha256": "271d2db9d9b22a41644c2130b383a9cd92345dc52c76f3200721ab59ecd1d055",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "varning",
+            "warnings": [
+              "6 områdesnamn skiljer sig från RegSO 2025 (koden gäller): 0160R009 \"Karlsund\" (SCB: \"Karlslund\"), 0160R013 \"Näsby Park\" (SCB: \"Näsbypark\"), 2510R001 \"Jokkmokk centralort västra\" (SCB: \"Jokkmokk centralort östra\"), 2510R002 \"Jokkmokk centralort östra\" (SCB: \"Jokkmokk centralort västra\"), 2510R003 \"Jokkmokk västra omland\" (SCB: \"Jokkmokk östra omland\"), 2510R004 \"Jokkmokk östra omland\" (SCB: \"Jokkmokk västra omland\")"
+            ],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2024"
+    },
+    {
       "id": "studieforbund_deltagare_regso",
-      "title": "Deltagare i folkbildning",
+      "title": "Deltagare i studieförbund",
       "definition": "Antal deltagare i studieförbundens verksamhet bland folkbokförda i området den 31 december. Samma person kan räknas flera gånger, och både ledare och deltagare ingår. SCB tillför slumpmässig osäkerhet, så låga tal ska tolkas med försiktighet.",
       "unit": "antal",
       "geoLevel": "RegSO",
@@ -201,51 +1093,47 @@
       "periods": [
         {
           "period": "2014",
-          "fetchedAt": "2026-11-29T00:18:16.078Z",
-          "geoVersion": "2020_v2",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "rawSha256": "271d2db9d9b22a41644c2130b383a9cd92345dc52c76f3200721ab59ecd1d055",
+          "geoVersion": "2025_v2",
           "coverage": {
             "expected": 3363,
-            "withValue": 3362
+            "withValue": 3363
           },
           "validation": {
-            "status": "testdata",
-            "warnings": [
-              "Okänd kod 2523R011 borttagen",
-              "Okänd kod 9999R999 borttagen"
-            ],
+            "status": "ok",
+            "warnings": [],
             "errors": []
           }
         },
         {
           "period": "2023",
-          "fetchedAt": "2026-11-29T00:18:16.078Z",
-          "geoVersion": "2020_v2",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "rawSha256": "271d2db9d9b22a41644c2130b383a9cd92345dc52c76f3200721ab59ecd1d055",
+          "geoVersion": "2025_v2",
           "coverage": {
             "expected": 3363,
-            "withValue": 3362
+            "withValue": 3363
           },
           "validation": {
-            "status": "testdata",
-            "warnings": [
-              "Okänd kod 2523R011 borttagen",
-              "Okänd kod 9999R999 borttagen"
-            ],
+            "status": "ok",
+            "warnings": [],
             "errors": []
           }
         },
         {
           "period": "2024",
-          "fetchedAt": "2026-11-29T00:18:16.078Z",
-          "geoVersion": "2020_v2",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "rawSha256": "271d2db9d9b22a41644c2130b383a9cd92345dc52c76f3200721ab59ecd1d055",
+          "geoVersion": "2025_v2",
           "coverage": {
             "expected": 3363,
-            "withValue": 3362
+            "withValue": 3363
           },
           "validation": {
-            "status": "testdata",
+            "status": "varning",
             "warnings": [
-              "Okänd kod 2523R011 borttagen",
-              "Okänd kod 9999R999 borttagen"
+              "6 områdesnamn skiljer sig från RegSO 2025 (koden gäller): 0160R009 \"Karlsund\" (SCB: \"Karlslund\"), 0160R013 \"Näsby Park\" (SCB: \"Näsbypark\"), 2510R001 \"Jokkmokk centralort västra\" (SCB: \"Jokkmokk centralort östra\"), 2510R002 \"Jokkmokk centralort östra\" (SCB: \"Jokkmokk centralort västra\"), 2510R003 \"Jokkmokk västra omland\" (SCB: \"Jokkmokk östra omland\"), 2510R004 \"Jokkmokk östra omland\" (SCB: \"Jokkmokk västra omland\")"
             ],
             "errors": []
           }
@@ -256,43 +1144,338 @@
     {
       "id": "bibliotek_besok_kommun",
       "title": "Fysiska biblioteksbesök",
-      "definition": "Fysiska besök på kommunens folkbibliotek per 100 invånare.",
+      "definition": "Fysiska besök på kommunens folkbibliotek (inklusive kombinerade folk- och skolbibliotek och bokbuss) per 100 invånare under året. Kommuner där något bibliotek saknar uppgift visas som saknade.",
       "unit": "per100inv",
       "geoLevel": "kommun",
       "cadence": "ar",
       "group": "Folkbildning",
       "source": {
-        "type": "legacy-export",
-        "label": "Biblioteksstatistik, KB (värden från den gamla appen, ej verifierade)"
+        "type": "partner-excel",
+        "label": "Biblioteksstatistik, Kungliga biblioteket",
+        "partner": "Kungliga biblioteket",
+        "file": "kb_biblioteksstatistik_2025.xlsx"
       },
       "periods": [
         {
-          "period": "2024",
-          "fetchedAt": "2026-11-29T00:18:16.078Z",
-          "geoVersion": "2020_v2",
+          "period": "2025",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "rawSha256": "47da65235c449601866cf0d22e926a438d0b61d2837344708cbc9b669e55825b",
+          "geoVersion": "2025_v2",
           "coverage": {
             "expected": 290,
-            "withValue": 282
+            "withValue": 281
           },
           "validation": {
-            "status": "testdata",
+            "status": "varning",
             "warnings": [
-              "\"Edsbyn\" tolkat som Ovanåker",
-              "\"Märsta\" tolkat som Sigtuna",
-              "Namnet \"Tornedalen\" matchar ingen kommun och har tagits bort",
-              "Mark saknas helt i källfilen",
-              "Övertorneå saknas helt i källfilen"
+              "0862: uppgift om fysiska besök saknas för Emmabodas folkbibliotek",
+              "0136: uppgift om fysiska besök saknas för Biblioteken i Haninge",
+              "1430: uppgift om fysiska besök saknas för Munkedals bibliotek",
+              "1407: uppgift om fysiska besök saknas för Öckerö bibliotek",
+              "1230: uppgift om fysiska besök saknas för Staffanstorps bibliotek",
+              "0763: uppgift om fysiska besök saknas för Tingsryds bibliotek",
+              "1452: uppgift om fysiska besök saknas för Tranemo bibliotek",
+              "0114: uppgift om fysiska besök saknas för Upplands Väsby bibliotek",
+              "0685: 0 fysiska besök rapporterade, visas som saknat"
             ],
             "errors": []
           }
         }
       ],
-      "latestPeriod": "2024"
+      "latestPeriod": "2025"
+    },
+    {
+      "id": "folkmangd_regso",
+      "title": "Folkmängd",
+      "definition": "Antal folkbokförda personer i området den 31 december. Från 2025 har SCB tillfört en liten slumpmässig osäkerhet för att skydda enskilda.",
+      "unit": "antal",
+      "geoLevel": "RegSO",
+      "cadence": "ar",
+      "group": "Befolkning",
+      "source": {
+        "type": "scb-api",
+        "label": "SCB, Folkmängden per region efter ålder och kön (TAB6574)",
+        "url": "https://www.statistikdatabasen.scb.se/pxweb/sv/ssd/-/TAB6574",
+        "table": "TAB6574"
+      },
+      "periods": [
+        {
+          "period": "2010",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-03-24T07:00:00Z",
+          "rawSha256": "70114bf90392580aab6e237cfe30f2816407de7d680a86ad9b07f331d7edfe48",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2011",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-03-24T07:00:00Z",
+          "rawSha256": "70114bf90392580aab6e237cfe30f2816407de7d680a86ad9b07f331d7edfe48",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2012",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-03-24T07:00:00Z",
+          "rawSha256": "70114bf90392580aab6e237cfe30f2816407de7d680a86ad9b07f331d7edfe48",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2013",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-03-24T07:00:00Z",
+          "rawSha256": "70114bf90392580aab6e237cfe30f2816407de7d680a86ad9b07f331d7edfe48",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2014",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-03-24T07:00:00Z",
+          "rawSha256": "70114bf90392580aab6e237cfe30f2816407de7d680a86ad9b07f331d7edfe48",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2015",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-03-24T07:00:00Z",
+          "rawSha256": "70114bf90392580aab6e237cfe30f2816407de7d680a86ad9b07f331d7edfe48",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2016",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-03-24T07:00:00Z",
+          "rawSha256": "70114bf90392580aab6e237cfe30f2816407de7d680a86ad9b07f331d7edfe48",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2017",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-03-24T07:00:00Z",
+          "rawSha256": "70114bf90392580aab6e237cfe30f2816407de7d680a86ad9b07f331d7edfe48",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2018",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-03-24T07:00:00Z",
+          "rawSha256": "70114bf90392580aab6e237cfe30f2816407de7d680a86ad9b07f331d7edfe48",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2019",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-03-24T07:00:00Z",
+          "rawSha256": "70114bf90392580aab6e237cfe30f2816407de7d680a86ad9b07f331d7edfe48",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2020",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-03-24T07:00:00Z",
+          "rawSha256": "70114bf90392580aab6e237cfe30f2816407de7d680a86ad9b07f331d7edfe48",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2021",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-03-24T07:00:00Z",
+          "rawSha256": "70114bf90392580aab6e237cfe30f2816407de7d680a86ad9b07f331d7edfe48",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2022",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-03-24T07:00:00Z",
+          "rawSha256": "70114bf90392580aab6e237cfe30f2816407de7d680a86ad9b07f331d7edfe48",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2023",
+          "fetchedAt": "2026-11-29T01:11:51.525Z",
+          "sourceUpdatedAt": "2026-03-24T07:00:00Z",
+          "rawSha256": "70114bf90392580aab6e237cfe30f2816407de7d680a86ad9b07f331d7edfe48",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2024",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-03-24T07:00:00Z",
+          "rawSha256": "70114bf90392580aab6e237cfe30f2816407de7d680a86ad9b07f331d7edfe48",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        },
+        {
+          "period": "2025",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "sourceUpdatedAt": "2026-03-24T07:00:00Z",
+          "rawSha256": "70114bf90392580aab6e237cfe30f2816407de7d680a86ad9b07f331d7edfe48",
+          "geoVersion": "2025_v2",
+          "coverage": {
+            "expected": 3363,
+            "withValue": 3363
+          },
+          "validation": {
+            "status": "ok",
+            "warnings": [],
+            "errors": []
+          }
+        }
+      ],
+      "latestPeriod": "2025"
     },
     {
       "id": "geografityp_regso",
       "title": "Typ av geografi",
-      "definition": "Klassificering av området som landsbygd (A), tätort (B) eller centralort (C), eller en blandning av dem.",
+      "definition": "Klassificering av området som landsbygd (A), tätort (B) eller centralort (C), eller en blandning av dem. Framtagen av SCB på uppdrag, med befolkningen 2024 som underlag.",
       "unit": "kategori",
       "geoLevel": "RegSO",
       "cadence": "vid-behov",
@@ -314,29 +1497,30 @@
       },
       "periods": [
         {
-          "period": "okand",
-          "fetchedAt": "2026-11-29T00:18:16.078Z",
-          "geoVersion": "2020_v2",
+          "period": "2024",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "rawSha256": "883beb8f1ff182e72cbc17b3e182681faffc6867df965619475cd881ccdf73af",
+          "geoVersion": "2025_v2",
           "coverage": {
             "expected": 3363,
-            "withValue": 3361
+            "withValue": 3362
           },
           "validation": {
-            "status": "testdata",
+            "status": "varning",
             "warnings": [
-              "Ogiltig kategori \"Ä\" för 1780R021, visas som saknad",
-              "Okänd kod 2523R011 borttagen"
+              "6 områdesnamn skiljer sig från RegSO 2025 (koden gäller): 0160R009 \"Täby (Karlsund)\" (SCB: \"Karlslund\"), 0160R013 \"Täby (Näsby Park)\" (SCB: \"Näsbypark\"), 2510R001 \"Jokkmokk (Jokkmokk centralort västra)\" (SCB: \"Jokkmokk centralort östra\"), 2510R002 \"Jokkmokk (Jokkmokk centralort östra)\" (SCB: \"Jokkmokk centralort västra\"), 2510R003 \"Jokkmokk (Jokkmokk västra omland)\" (SCB: \"Jokkmokk östra omland\"), 2510R004 \"Jokkmokk (Jokkmokk östra omland)\" (SCB: \"Jokkmokk västra omland\")",
+              "Ogiltig kategori \"Ä\" för 1780R021, visas som saknad"
             ],
             "errors": []
           }
         }
       ],
-      "latestPeriod": "okand"
+      "latestPeriod": "2024"
     },
     {
       "id": "utanforskap_regso",
       "title": "Utanförskapsområde",
-      "definition": "Området finns på regeringens lista över 179 områden på utanförskapets karta, framtagen av SCB och Boverket. Listan korrigerades 10 februari 2026.",
+      "definition": "Området finns på regeringens lista över 179 områden på utanförskapets karta, framtagen av SCB och Boverket. Listan korrigerades 10 februari 2026 och anger områden i RegSO 2020; här översatta till RegSO 2025.",
       "unit": "kategori",
       "geoLevel": "RegSO",
       "cadence": "vid-behov",
@@ -347,13 +1531,16 @@
       "source": {
         "type": "manuell-lista",
         "label": "Regeringskansliet, Lista: 179 områden på utanförskapets karta",
-        "url": "https://www.regeringen.se/regeringens-politik/arbete-mot-utanforskap/lista-179-omraden-pa-utanforskapets-karta/"
+        "url": "https://www.regeringen.se/regeringens-politik/arbete-mot-utanforskap/lista-179-omraden-pa-utanforskapets-karta/",
+        "file": "utanforskapsomraden_2026-02.csv"
       },
       "periods": [
         {
           "period": "2026-02",
-          "fetchedAt": "2026-11-29T00:18:16.078Z",
-          "geoVersion": "2020_v2",
+          "fetchedAt": "2026-11-29T01:07:32.186Z",
+          "rawSha256": "17f48b33495e8e7565ca1ad69b8e6b8e58582cbc89056a22c6309cada68d8b3f",
+          "geoVersion": "2025_v2",
+          "sourceGeoVersion": "RegSO 2020",
           "coverage": {
             "expected": 179,
             "withValue": 179

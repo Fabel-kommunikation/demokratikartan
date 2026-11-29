@@ -21,7 +21,18 @@ export function DataSources({ manifest }: { manifest: Manifest }) {
                 <dt className="text-gray-500">Källa</dt>
                 <dd>{d.source.url ? <a className="underline" href={d.source.url}>{d.source.label}</a> : d.source.label}</dd>
                 <dt className="text-gray-500">Nivå</dt>
-                <dd>{d.geoLevel === "RegSO" ? `RegSO (${last.geoVersion})` : d.geoLevel}</dd>
+                <dd>
+                  {d.geoLevel === "RegSO" ? `RegSO (${last.geoVersion})` : d.geoLevel}
+                  {(() => {
+                    const translated = d.periods.filter((p) => p.sourceGeoVersion);
+                    if (!translated.length) return null;
+                    return (
+                      <span className="block text-gray-600">
+                        {translated.map((p) => formatPeriod(p.period)).join(", ")}: omräknat från {translated[0].sourceGeoVersion} med befolkningsviktad nyckel
+                      </span>
+                    );
+                  })()}
+                </dd>
                 <dt className="text-gray-500">Perioder</dt>
                 <dd>{d.periods.map((p) => formatPeriod(p.period)).join(", ")}</dd>
                 <dt className="text-gray-500">Inläst</dt>

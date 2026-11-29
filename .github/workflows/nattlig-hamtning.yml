@@ -1,0 +1,64 @@
+name: Nattlig datahämtning
+
+# Hämtar alla dataset varje natt. Om något har ändrats öppnas (eller
+# uppdateras) en pull request med kontrollrapporten som beskrivning.
+# Inget publiceras utan att någon godkänner pull requesten.
+#
+# Kräver att "Allow GitHub Actions to create and approve pull requests" är
+# påslaget under Settings → Actions → General i repot.
+
+on:
+  schedule:
+    - cron: "17 2 * * *" # 03.17 vintertid, 04.17 sommartid
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: nattlig-hamtning
+  cancel-in-progress: false
+
+jobs:
+  hamta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Hämta och kontrollera data
+        run: npm run data:update -- --rapport rapport.md
+
+      - name: Tester på den nya datan
+        id: tester
+        continue-on-error: true
+        run: npm test
+
+      - name: Lägg testresultatet i rapporten
+        run: |
+          {
+            echo ""
+            if [ "${{ steps.tester.outcome }}" = "success" ]; then
+              echo "Testerna gick igenom."
+            else
+              echo "**Testerna misslyckades.** Se körningen: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            fi
+          } >> rapport.md
+          cat rapport.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Öppna eller uppdatera pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: data/nattlig-hamtning
+          delete-branch: true
+          add-paths: public/data/published
+          commit-message: "Ny data från den nattliga hämtningen"
+          title: "Ny data: nattlig hämtning"
+          body-path: rapport.md
+          labels: data

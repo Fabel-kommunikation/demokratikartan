@@ -4,6 +4,8 @@
  * Sidan är inte länkad från sajten och indexeras inte, men den är inte hemlig
  * och kan inte ändra något. Första versionen (fas 1); fas 4 lägger till
  * aktualitet mot förväntad uppdateringstakt och länk till pipelinens körlogg.
+ * "Senast inläst" ändras bara när innehållet ändras; nattliga körningar utan
+ * nya siffror lämnar tiden orörd.
  */
 import { useEffect, useState } from "react";
 import { loadManifest } from "@/lib/data/client";
@@ -61,7 +63,7 @@ export function AdminTable() {
                 <tr key={d.id} className="border-t border-gray-100 align-top">
                   <td className="px-3 py-2">
                     <div className="font-medium">{d.title}</div>
-                    <div className="text-xs text-gray-500">{d.id} · {d.geoLevel}</div>
+                    <div className="text-xs text-gray-500">{d.id} · {d.geoLevel}{p.sourceGeoVersion ? ` · omräknad från ${p.sourceGeoVersion}` : ""}</div>
                   </td>
                   <td className="px-3 py-2">
                     {d.source.url ? <a className="underline" href={d.source.url}>{d.source.label}</a> : d.source.label}
@@ -70,7 +72,7 @@ export function AdminTable() {
                   <td className="px-3 py-2">{formatPeriod(d.latestPeriod)}</td>
                   <td className="px-3 py-2">{CADENCE[d.cadence]}</td>
                   <td className="whitespace-nowrap px-3 py-2">{dt(p.fetchedAt)}</td>
-                  <td className="whitespace-nowrap px-3 py-2">{p.sourceUpdatedAt ?? <span className="text-gray-400">okänt</span>}</td>
+                  <td className="whitespace-nowrap px-3 py-2">{p.sourceUpdatedAt ? dt(p.sourceUpdatedAt) : <span className="text-gray-400">okänt</span>}</td>
                   <td className="whitespace-nowrap px-3 py-2">{p.coverage.withValue} av {p.coverage.expected}</td>
                   <td className="px-3 py-2">
                     <span className={`rounded-full px-2 py-0.5 text-xs font-medium ring-1 ${STATUS_STYLE[p.validation.status]}`}>{STATUS_TEXT[p.validation.status]}</span>
