@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+:root {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #111827;
+}
+body {
+  background: #f9fafb;
+}
+.leaflet-container {
+  font: inherit;
+}
