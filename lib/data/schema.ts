@@ -10,7 +10,7 @@ import { z } from "zod";
 export const GeoLevel = z.enum(["RegSO", "DeSO", "kommun", "lan", "valdistrikt"]);
 export type GeoLevel = z.infer<typeof GeoLevel>;
 
-export const Cadence = z.enum(["kvartal", "ar", "val", "vid-behov"]);
+export const Cadence = z.enum(["manad", "kvartal", "ar", "val", "vid-behov"]);
 export type Cadence = z.infer<typeof Cadence>;
 
 /** Hur ett dataset ska visas och tolkas. Samma text visas på sajten. */

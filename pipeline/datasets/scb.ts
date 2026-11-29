@@ -227,3 +227,35 @@ export async function folkmangdKommun(year: string) {
   const d = await getData("TAB6574", { Region: kommuner, Alder: ["totalt"], Kon: ["1+2"], ContentsCode: ["000007Y7"], Tid: [year] });
   return new Map(d.rows.map((r) => [r.keys.Region, r.value]));
 }
+
+/**
+ * Arbetslöshet per kommun och månad (BAS, preliminär statistik). Samma
+ * registermetod som den årliga RegSO-serien men uppdateras varje månad, så
+ * den visar läget nu. Finns inte under kommunnivå.
+ */
+export async function arbetsloshetKommunManad(): Promise<DatasetInput> {
+  const id = "TAB5663";
+  const meta = await getMetadata(id);
+  const kommuner = meta.dimensions.Region.codes.filter(regionCode.isKommun);
+  const months = meta.dimensions.Tid.codes;
+  const data = await getData(id, { Region: kommuner, NyckeltalSCB: ["BAS03"], ContentsCode: ["000007AN"], Tid: months });
+  return {
+    meta: {
+      id: "arbetsloshet_kommun_manad",
+      title: "Arbetslöshet per månad, kommun",
+      definition:
+        "Andel arbetslösa av arbetskraften 20–65 år per kommun och månad, enligt SCB:s Befolkningens arbetsmarknadsstatus (BAS). Preliminär statistik som kan revideras. Hela kommunen får samma värde på kartan; per RegSO finns bara årliga siffror.",
+      unit: "procent",
+      geoLevel: "kommun",
+      cadence: "manad",
+      group: "Socioekonomi",
+    },
+    source: scbSource(id, "Nyckeltal från Befolkningens arbetsmarknadsstatus (BAS), preliminär statistik"),
+    periods: months.map((m) => ({
+      period: m.replace("M", "-"),
+      values: Object.fromEntries(data.rows.filter((r) => r.keys.Tid === m).map((r) => [r.keys.Region, r.value])),
+      sourceUpdatedAt: data.updated,
+      rawSha256: data.sha256,
+    })),
+  };
+}
