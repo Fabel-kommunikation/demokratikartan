@@ -78,6 +78,11 @@ export function DetailPanel({ area, datasets, latest, areas }: Props) {
                 <div key={d.id}>
                   <dt className="text-xs text-gray-600">
                     {d.title} <span className="text-gray-400">· {formatPeriod(d.latestPeriod)}{d.geoLevel === "kommun" ? " · kommunen" : ""}</span>
+                    {d.provisional && (
+                      <span className="ml-1 rounded bg-amber-100 px-1 text-[11px] font-medium text-amber-900" title={d.provisional}>
+                        uppskattning
+                      </span>
+                    )}
                   </dt>
                   <dd className={`text-base font-semibold ${v === null ? "font-normal italic text-gray-500" : "text-gray-900"}`}>
                     {v === undefined ? "laddar…" : formatValue(v, d.unit)}
