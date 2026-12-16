@@ -11,6 +11,8 @@
     "test": "vitest run",
     "geo:build": "tsx pipeline/geo/build-geometry.ts",
     "geo:key": "tsx pipeline/geo/build-key.ts",
+    "geo:valkey": "tsx pipeline/geo/build-valdistrikt-key.ts",
+    "val:validera": "tsx pipeline/validera-valskattning.ts",
     "data:update": "tsx pipeline/run.ts"
   },
   "dependencies": {

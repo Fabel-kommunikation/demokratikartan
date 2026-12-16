@@ -13,6 +13,7 @@ import { Publisher, type DatasetInput } from "./lib/publish";
 import { loadKey } from "./lib/regso-key";
 import * as scb from "./datasets/scb";
 import * as partners from "./datasets/partners";
+import * as val from "./datasets/valmyndigheten";
 
 const args = process.argv.slice(2);
 const reportFile = args.includes("--rapport") ? args[args.indexOf("--rapport") + 1] : undefined;
@@ -31,6 +32,9 @@ const pub = new Publisher(resolve("public/data/published"), geo);
 
 /** Ordningen i menyn. */
 const ORDER = [
+  "valdeltagande_riksdag_regso_skattning",
+  "valdeltagande_region_regso_skattning",
+  "valdeltagande_kommun_regso_skattning",
   "valdeltagande_riksdag_regso",
   "valdeltagande_region_regso",
   "valdeltagande_kommun_regso",
@@ -72,6 +76,10 @@ await step(["folkmangd_regso"], async () => {
   return r.dataset;
 });
 await step(["valdeltagande_riksdag_regso", "valdeltagande_region_regso", "valdeltagande_kommun_regso"], () => scb.valdeltagandeRegso(key));
+await step(
+  ["valdeltagande_riksdag_regso_skattning", "valdeltagande_region_regso_skattning", "valdeltagande_kommun_regso_skattning"],
+  () => val.valdeltagandeSkattning(key),
+);
 await step(["valdeltagande_riksdag_kommun", "valdeltagande_region_kommun", "valdeltagande_kommun_kommun"], () => scb.valdeltagandeKommun());
 await step(["lag_ekonomisk_standard_regso"], () => scb.lagEkonomiskStandard(key));
 await step(["arbetsloshet_regso"], () => scb.arbetsloshet(key));

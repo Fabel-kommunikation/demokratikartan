@@ -332,6 +332,7 @@ function Legend({ metric, period, breaks }: { metric: ManifestDataset; period: s
         {metric.title}, {formatPeriod(period)}
         {metric.geoLevel === "kommun" && " (kommunnivå)"}
       </p>
+      {metric.provisional && <ProvisionalNote text={metric.provisional} />}
       <ul className="space-y-1">
         {edges.slice(0, -1).map((lo, i) => {
           const hi = edges[i + 1];
@@ -359,5 +360,14 @@ function Legend({ metric, period, breaks }: { metric: ManifestDataset; period: s
       <p className="mt-2 text-gray-500">Varje färg rymmer ungefär lika många områden i hela landet.</p>
       <p className="mt-1 text-gray-500">{metric.definition}</p>
     </div>
+  );
+}
+
+/** Märkning för tillfälliga uppskattningar, så att de inte förväxlas med officiell statistik. */
+export function ProvisionalNote({ text }: { text: string }) {
+  return (
+    <p className="mb-2 rounded border border-amber-300 bg-amber-50 px-2 py-1 text-amber-900">
+      <strong>Uppskattning.</strong> {text}
+    </p>
   );
 }

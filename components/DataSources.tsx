@@ -16,6 +16,11 @@ export function DataSources({ manifest }: { manifest: Manifest }) {
           return (
             <li key={d.id} className="rounded-lg border border-gray-200 p-4">
               <h3 className="font-semibold">{d.title}</h3>
+              {d.provisional && (
+                <p className="mt-1 rounded border border-amber-300 bg-amber-50 px-2 py-1 text-sm text-amber-900">
+                  <strong>Tillfällig uppskattning.</strong> {d.provisional}
+                </p>
+              )}
               <p className="mt-1 text-sm text-gray-700">{d.definition}</p>
               <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
                 <dt className="text-gray-500">Källa</dt>

@@ -41,7 +41,11 @@ Arbetslöshet per RegSO finns bara årligen hos SCB. Gamla appen visade arbetsl�
 | Jämförelse valdistrikt 2022–2026 | `valdistrikt-jamforelser-mellan-2022-och-2026.xlsx` | |
 | Röster och valdeltagande per valdistrikt 2022, slutligt | `Roster-per-distrikt-slutligt-antal-roster-inklusive-totalt-valdeltagande-riksdagsvalet-2022.xlsx` m.fl. | För metodtest mot TAB5748. |
 
-Filernas kolumnformat kontrolleras när pipelinen byggs i fas 2.
+Pipelinen läser bara kolumnerna röster totalt och röstberättigade (2026: bladet `Valdeltagande_distrikt`; 2022: raderna "Valdeltagande" i `roster_*`). Adresserna letas upp på Rådata-sidorna vid varje körning.
+
+| Dataset (id) | Beräkning | Perioder |
+|---|---|---|
+| Valdeltagande riksdag/region/kommun per RegSO, uppskattning (`valdeltagande_*_regso_skattning`) | Valdistrikt fördelade på RegSO efter var de röstberättigade bor. Tillfälligt tills SCB publicerar 2026. Metod och uppmätt fel: [valskattning.md](valskattning.md). | 2022, 2026 |
 
 ## Partnerfiler (laddas upp i `data/partners/`)
 

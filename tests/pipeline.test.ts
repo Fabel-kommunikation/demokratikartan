@@ -8,6 +8,7 @@ import { loadKey, translateCategories, translateCounts, translateRates, type Key
 import { ipf } from "@/pipeline/lib/ipf";
 import { Publisher } from "@/pipeline/lib/publish";
 import { Manifest } from "@/lib/data/schema";
+import { loadVdKey, skattaValdeltagande, uppsamlingsfaktor, type VdKeyRow } from "@/pipeline/lib/valskattning";
 
 describe("json-stat2", () => {
   const j = {
@@ -123,4 +124,45 @@ describe("publicering", () => {
     expect(second.changed).toBe(false);
     expect(readFileSync(join(dir, "manifest.json"), "utf8")).toBe(first);
   });
+});
+
+describe("valskattning från valdistrikt", () => {
+  const rows = [
+    { vd: "01140101", kommun: "0114", roster: 800, rostberattigade: 1000 },
+    { vd: "01140102", kommun: "0114", roster: 600, rostberattigade: 1000 },
+    { vd: "011400", kommun: "0114", roster: 140, rostberattigade: 0 }, // uppsamlingsdistrikt
+  ];
+  const key: VdKeyRow[] = [
+    { vd: "01140101", regso: "0114R001", rostberattigade: 1000, andelAvVd: 1, andelAvRegso: 0.8 },
+    { vd: "01140102", regso: "0114R001", rostberattigade: 250, andelAvVd: 0.25, andelAvRegso: 0.2 },
+    { vd: "01140102", regso: "0114R002", rostberattigade: 750, andelAvVd: 0.75, andelAvRegso: 1 },
+  ];
+  it("fördelar uppsamlingsdistriktets röster på kommunens valdistrikt", () => {
+    const f = uppsamlingsfaktor(rows);
+    expect(f.get("01140101")).toBeCloseTo(1.1);
+    expect(f.get("01140102")).toBeCloseTo(1.1);
+  });
+  it("viktar valdistriktens valdeltagande efter var de röstberättigade bor", () => {
+    const s = skattaValdeltagande(key, rows, { uppsamling: "ignorera" });
+    // (800 + 0,25 × 600) / (1000 + 250) = 76 %
+    expect(s.values["0114R001"]).toBe(76);
+    expect(s.values["0114R002"]).toBe(60);
+    // Kommunens totala valdeltagande bevaras när uppsamlingsrösterna fördelas: 1540 / 2000 = 77 %
+    const t = skattaValdeltagande(key, rows);
+    const votes = (t.values["0114R001"]! * 1250 + t.values["0114R002"]! * 750) / 2000;
+    expect(votes).toBeCloseTo(77, 1);
+  });
+  it("rapporterar valdistrikt som saknas", () => {
+    const s = skattaValdeltagande(key, [...rows, { vd: "01140103", kommun: "0114", roster: 1, rostberattigade: 2 }]);
+    expect(s.saknasINyckel).toEqual(["01140103"]);
+  });
+  for (const file of ["data/nycklar/valdistrikt2026_regso2025.csv", "data/nycklar/valdistrikt2022_regso2020.csv"]) {
+    it(`${file}: varje valdistrikts andelar summerar till 1`, () => {
+      const sum = new Map<string, number>();
+      for (const k of loadVdKey(file)) sum.set(k.vd, (sum.get(k.vd) ?? 0) + k.andelAvVd);
+      expect(sum.size).toBeGreaterThan(6000);
+      for (const [vd, s] of sum) expect(s, vd).toBeGreaterThan(0.99);
+      for (const [vd, s] of sum) expect(s, vd).toBeLessThan(1.01);
+    });
+  }
 });

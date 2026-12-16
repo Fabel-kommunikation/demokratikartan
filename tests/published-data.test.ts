@@ -41,6 +41,10 @@ describe("manifest", () => {
     for (const d of manifest.datasets.filter((d) => d.group === "Demokrati")) expect(d.id).toMatch(/^valdeltagande_/);
   });
 
+  it("uppskattningar är märkta som tillfälliga", () => {
+    for (const d of manifest.datasets.filter((d) => d.id.endsWith("_skattning"))) expect(d.provisional, d.id).toBeTruthy();
+  });
+
   it("inga publicerade perioder har fel", () => {
     for (const d of manifest.datasets) for (const p of d.periods) expect(p.validation.status, `${d.id} ${p.period}`).not.toBe("fel");
   });

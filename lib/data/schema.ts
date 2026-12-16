@@ -26,6 +26,8 @@ export const DatasetMeta = z.object({
   group: z.string().min(1),
   /** För kategoridataset: tillåtna värden och deras etiketter. */
   categories: z.record(z.string(), z.string()).optional(),
+  /** Satt för tillfälliga uppskattningar: kort förklaring som visas som märkning på sajten. */
+  provisional: z.string().optional(),
 });
 export type DatasetMeta = z.infer<typeof DatasetMeta>;
 
