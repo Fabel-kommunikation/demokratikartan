@@ -10,7 +10,8 @@
     "lint": "tsc --noEmit",
     "test": "vitest run",
     "geo:build": "tsx pipeline/geo/build-geometry.ts",
-    "fixtures:build": "tsx pipeline/fixtures/build-legacy-fixtures.ts"
+    "geo:key": "tsx pipeline/geo/build-key.ts",
+    "data:update": "tsx pipeline/run.ts"
   },
   "dependencies": {
     "leaflet": "1.9.4",

@@ -10,7 +10,7 @@ import { z } from "zod";
 export const GeoLevel = z.enum(["RegSO", "DeSO", "kommun", "lan", "valdistrikt"]);
 export type GeoLevel = z.infer<typeof GeoLevel>;
 
-export const Cadence = z.enum(["kvartal", "ar", "val", "vid-behov"]);
+export const Cadence = z.enum(["manad", "kvartal", "ar", "val", "vid-behov"]);
 export type Cadence = z.infer<typeof Cadence>;
 
 /** Hur ett dataset ska visas och tolkas. Samma text visas på sajten. */
@@ -37,6 +37,8 @@ export const SourceInfo = z.object({
   /** Partnerfiler: vem som levererat filen och filnamnet. */
   partner: z.string().optional(),
   file: z.string().optional(),
+  /** SCB-tabell, t.ex. "TAB6574". */
+  table: z.string().optional(),
 });
 export type SourceInfo = z.infer<typeof SourceInfo>;
 
@@ -51,6 +53,8 @@ export const PeriodEntry = z.object({
   sourceUpdatedAt: z.string().optional(),
   rawSha256: z.string().optional(),
   geoVersion: z.string().min(1),
+  /** Indelning i källan när den skiljer sig från geoVersion, t.ex. "RegSO 2020" när värdena räknats om med nyckeln. */
+  sourceGeoVersion: z.string().optional(),
   coverage: z.object({ expected: z.number().int().nonnegative(), withValue: z.number().int().nonnegative() }),
   validation: z.object({
     status: ValidationStatus,

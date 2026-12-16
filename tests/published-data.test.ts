@@ -27,6 +27,24 @@ describe("geometri", () => {
 });
 
 describe("manifest", () => {
+  it("innehåller ingen testdata", () => {
+    expect(manifest.containsTestData).toBe(false);
+    for (const d of manifest.datasets) expect(d.source.type).not.toBe("legacy-export");
+  });
+
+  it("all data ligger på samma indelning som geometrin", () => {
+    const geoVersion = JSON.parse(readFileSync(join(root, "geo/omraden.json"), "utf8")).geoVersion;
+    for (const d of manifest.datasets) for (const p of d.periods) expect(p.geoVersion).toBe(geoVersion);
+  });
+
+  it("visar bara valdeltagande, aldrig valresultat", () => {
+    for (const d of manifest.datasets.filter((d) => d.group === "Demokrati")) expect(d.id).toMatch(/^valdeltagande_/);
+  });
+
+  it("inga publicerade perioder har fel", () => {
+    for (const d of manifest.datasets) for (const p of d.periods) expect(p.validation.status, `${d.id} ${p.period}`).not.toBe("fel");
+  });
+
   it("varje period i manifestet har en fil, och inga filer saknas i manifestet", () => {
     for (const d of manifest.datasets) {
       const files = readdirSync(join(root, "published", d.id)).map((f) => f.replace(/\.json$/, "")).sort();
@@ -46,6 +64,12 @@ for (const d of manifest.datasets) {
         const unknown = Object.keys(file.values).filter((c) => !expectedCodes.has(c));
         expect(unknown).toEqual([]);
       });
+
+      if (d.unit !== "kategori") {
+        it(`${p.period}: minst 95 % av områdena har värde`, () => {
+          expect(p.coverage.withValue / p.coverage.expected).toBeGreaterThanOrEqual(0.95);
+        });
+      }
 
       it(`${p.period}: täckningen i manifestet stämmer med filen`, () => {
         const withValue = Object.values(file.values).filter((v) => v !== null).length;
