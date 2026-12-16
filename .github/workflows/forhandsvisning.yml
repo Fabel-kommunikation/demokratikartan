@@ -1,0 +1,44 @@
+name: Förhandsvisning
+
+# Bygger sajten för varje pull request och lägger den på GitHub Pages:
+# https://fabel-kommunikation.github.io/demokratikartan/pr-preview/pr-<nummer>/
+# Länken postas som kommentar i PR:en. När PR:en stängs tas förhandsvisningen bort.
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: forhandsvisning-${{ github.ref }}
+
+jobs:
+  forhandsvisning:
+    # Förhandsvisning bara för PR:er inifrån repot, inte från forkar.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        if: github.event.action != 'closed'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Bygg sajten för undermappen pr-preview/pr-${{ github.event.number }}
+        if: github.event.action != 'closed'
+        env:
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}/pr-preview/pr-${{ github.event.number }}
+        run: |
+          npm ci
+          npm run build
+
+      - name: Publicera förhandsvisningen
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: ./out/
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
